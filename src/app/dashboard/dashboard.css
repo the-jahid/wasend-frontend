@@ -1,0 +1,668 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ==========================================================================
+   Theme tokens
+
+   Neutral white, grey and black. Blue is only for what matters: the main
+   button, switches, charts, focus and "going well" text. Icons, panels,
+   borders, badge backgrounds and avatars are grey (the `--app-brand*` and
+   `*-soft` tokens). No green. Light is the default. Dark is pure black, and
+   applies when <html> carries `data-theme="dark"`, which the inline script
+   and the theme toggle set.
+
+   Components reference `--app-*` tokens rather than raw literals. The
+   `--app-green*` names are the "going well" status (live, connected, done):
+   blue text on grey here.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces: `frame` surrounds the white sheet every page sits on. */
+  --app-frame: #f5f5f5;
+  --app-bg: #ffffff;
+  --app-sidebar: #f5f5f5;
+  --app-surface: #ffffff;
+  --app-surface-2: #f7f7f7;
+  --app-panel: #f7f7f7;
+  --app-panel-hover: #efefef;
+  --app-elevated: #ffffff;
+  --app-inset: #f7f7f7;
+  --app-topbar: #ffffff;
+
+  --app-brand: #404040;
+  --app-brand-soft: #efefef;
+  --app-brand-border: #d2d2d2;
+
+  /* Borders */
+  --app-border: #e4e4e4;
+  --app-border-strong: #d2d2d2;
+  --app-border-soft: #ededed;
+  --app-line: #e4e4e4;
+  --app-line-soft: #ededed;
+  --app-line-strong: #b8b8b8;
+
+  /* Text */
+  --app-text: #1a1a1a;
+  --app-text-strong: #0d0d0d;
+  --app-text-soft: #404040;
+  --app-muted: #585858;
+  --app-subtle: #626262;
+  --app-faint: #6a6a6a;
+  --app-nav: #404040;
+  --app-nav-hover: #111111;
+
+  /* Interaction */
+  --app-hover: #f7f7f7;
+  --app-hover-2: #efefef;
+  --app-hover-3: #e4e4e4;
+  --app-overlay: rgba(0, 0, 0, 0.48);
+  --app-shadow-color: rgba(0, 0, 0, 0.12);
+  --app-shadow-color-strong: rgba(0, 0, 0, 0.24);
+  --app-scrollbar: #d2d2d2;
+  --app-shadow-soft: rgba(0, 0, 0, 0.05);
+  --app-input-focus: #ffffff;
+  --app-invert-bg: #111111;
+  --app-invert-bg-hover: #2a2a2a;
+  --app-invert-text: #ffffff;
+
+  /* Brand */
+  --app-primary: #0b4fe8;
+  --app-primary-2: #083bb4;
+  --app-primary-light: #0b4fe8;
+  --app-primary-soft: #efefef;
+  --app-primary-soft-2: #e4e4e4;
+  --app-primary-ring: #d2d2d2;
+  --app-primary-ring-strong: #0b4fe8;
+  --app-primary-glow: transparent;
+  --app-primary-text: #083bb4;
+  --app-primary-border: #d2d2d2;
+  --app-on-accent: #ffffff;
+
+  /* Solid danger fills and light marks on solid fills */
+  --app-danger: #cf1f36;
+  --app-danger-hover: #ab142a;
+  --app-on-solid: #ffffff;
+
+  /* Status: going well */
+  --app-green: #0b4fe8;
+  --app-green-text: #083bb4;
+  --app-green-soft: #efefef;
+  --app-green-soft-2: #e4e4e4;
+  --app-green-border: #d2d2d2;
+
+  /* Status: waiting or paused */
+  --app-amber: #a86800;
+  --app-amber-text: #6b4700;
+  --app-amber-soft: #fff0cc;
+  --app-amber-border: #f0cf86;
+
+  /* Status: needs a person, failed, delete */
+  --app-rose: #cf1f36;
+  --app-rose-text: #a3152a;
+  --app-rose-soft: #ffeef0;
+  --app-rose-soft-2: #ffe0e4;
+  --app-rose-border: #f6c0c8;
+  --app-rose-border-strong: #ea93a0;
+
+  /* Status: information */
+  --app-sky: #505050;
+  --app-sky-text: #303030;
+  --app-sky-soft: #efefef;
+  --app-sky-border: #d2d2d2;
+  --app-blue: #0b4fe8;
+  --app-blue-soft: #efefef;
+
+  /* Accents */
+  --app-orange: #a34a00;
+  --app-orange-soft: #ffeedd;
+  --app-pink: #a3245f;
+  --app-pink-soft: #ffeaf3;
+  --app-slate: #585858;
+  --app-slate-soft: #efefef;
+  --app-teal: #0a5488;
+  --app-purple: #083bb4;
+
+  /* Toasts */
+  --app-toast-success-bg: #111111;
+  --app-toast-success-text: #ffffff;
+  --app-toast-error-bg: #ffeef0;
+  --app-toast-error-text: #a3152a;
+
+  /* Type */
+  --app-heading: var(--font-display), var(--font-geist-sans), sans-serif;
+
+  /* Aliases */
+  --background: var(--app-frame);
+  --foreground: var(--app-text);
+  --ink: #1a1a1a;
+  --brand: var(--app-primary);
+  --brand-bright: var(--app-primary);
+  --brand-light: var(--app-primary-text);
+  --live: var(--app-primary);
+
+  --card: var(--app-surface);
+  --card-foreground: var(--app-text);
+  --popover: var(--app-elevated);
+  --popover-foreground: var(--app-text);
+  --primary: var(--app-primary);
+  --primary-foreground: var(--app-on-accent);
+  --secondary: var(--app-surface-2);
+  --secondary-foreground: var(--app-text);
+  --muted: var(--app-panel);
+  --muted-foreground: var(--app-muted);
+  --accent: var(--app-primary-soft);
+  --accent-foreground: var(--app-primary-text);
+  --destructive: var(--app-rose);
+  --border: var(--app-border);
+  --input: var(--app-border-strong);
+  --ring: var(--app-primary-ring-strong);
+  --radius: 0.75rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app-frame: #000000;
+  --app-bg: #000000;
+  --app-sidebar: #000000;
+  --app-surface: #000000;
+  --app-surface-2: #101010;
+  --app-panel: #101010;
+  --app-panel-hover: #1a1a1a;
+  --app-elevated: #101010;
+  --app-inset: #101010;
+  --app-topbar: #000000;
+
+  --app-brand: #d0d0d0;
+  --app-brand-soft: #1e1e1e;
+  --app-brand-border: #404040;
+
+  --app-border: #262626;
+  --app-border-strong: #383838;
+  --app-border-soft: #1c1c1c;
+  --app-line: #262626;
+  --app-line-soft: #1c1c1c;
+  --app-line-strong: #4a4a4a;
+
+  --app-text: #ededed;
+  --app-text-strong: #ffffff;
+  --app-text-soft: #d0d0d0;
+  --app-muted: #b8b8b8;
+  --app-subtle: #a6a6a6;
+  --app-faint: #969696;
+  --app-nav: #d0d0d0;
+  --app-nav-hover: #ffffff;
+
+  --app-hover: #141414;
+  --app-hover-2: #1c1c1c;
+  --app-hover-3: #262626;
+  --app-overlay: rgba(0, 0, 0, 0.75);
+  --app-shadow-color: rgba(0, 0, 0, 0.5);
+  --app-shadow-color-strong: rgba(0, 0, 0, 0.7);
+  --app-scrollbar: #383838;
+  --app-shadow-soft: rgba(0, 0, 0, 0.25);
+  --app-input-focus: #101010;
+  --app-invert-bg: #ffffff;
+  --app-invert-bg-hover: #e5e5e5;
+  --app-invert-text: #000000;
+
+  --app-primary: #8fd3ff;
+  --app-primary-2: #b8e3ff;
+  --app-primary-light: #8fd3ff;
+  --app-primary-soft: #1e1e1e;
+  --app-primary-soft-2: #2a2a2a;
+  --app-primary-ring: #404040;
+  --app-primary-ring-strong: #8fd3ff;
+  --app-primary-glow: transparent;
+  --app-primary-text: #a9ddff;
+  --app-primary-border: #404040;
+  --app-on-accent: #000000;
+
+  --app-danger: #d92d45;
+  --app-danger-hover: #ec4a60;
+
+  --app-green: #8fd3ff;
+  --app-green-text: #a9ddff;
+  --app-green-soft: #1e1e1e;
+  --app-green-soft-2: #2a2a2a;
+  --app-green-border: #404040;
+
+  --app-amber: #ffc34d;
+  --app-amber-text: #ffd98a;
+  --app-amber-soft: #2b2008;
+  --app-amber-border: #6b5327;
+
+  --app-rose: #ff8494;
+  --app-rose-text: #ffb1bb;
+  --app-rose-soft: #2e1016;
+  --app-rose-soft-2: #40161f;
+  --app-rose-border: #6b2935;
+  --app-rose-border-strong: #a8475f;
+
+  --app-sky: #b8b8b8;
+  --app-sky-text: #e0e0e0;
+  --app-sky-soft: #1e1e1e;
+  --app-sky-border: #404040;
+  --app-blue: #8fd3ff;
+  --app-blue-soft: #1e1e1e;
+
+  --app-orange: #ffb27a;
+  --app-orange-soft: #2e1c0e;
+  --app-pink: #ffa3c8;
+  --app-pink-soft: #2e1220;
+  --app-slate: #b8b8b8;
+  --app-slate-soft: #1c1c1c;
+  --app-teal: #8fd3ff;
+  --app-purple: #a9ddff;
+
+  --app-toast-success-bg: #ffffff;
+  --app-toast-success-text: #000000;
+  --app-toast-error-bg: #40161f;
+  --app-toast-error-text: #ffd0d6;
+
+  --ink: #ffffff;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #bcd6ff;
+  color: #0b1a3b;
+}
+
+/* ==========================================================================
+   Shared page design
+
+   Knowledge Base, Tools, Orders, Phone Numbers, Groups and Conversations each
+   carry their own class prefix (kb, tools, phone, grp, conv) for the same
+   parts. What those parts look like is set once, here.
+   ========================================================================== */
+
+.app-theme.app-theme {
+  background: var(--app-frame);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 15px;
+}
+@media (max-width: 900px) {
+  .app-theme.app-theme { background: var(--app-bg); }
+}
+.app-theme * {
+  scrollbar-color: var(--app-scrollbar) transparent;
+  scrollbar-width: thin;
+}
+
+/* ---------- Page heading ---------- */
+.app-theme main h1:not(.notranslate) {
+  margin: 0;
+  color: var(--app-text-strong);
+  font-family: var(--app-heading);
+  font-size: clamp(27px, 2.5vw, 38px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+.app-theme :is(.kb-pane-list, .tools-pane-list, .phone-pane-list, .grp-pane-list, .conv-pane-list) {
+  gap: 26px;
+  /* The page is centred in the sheet and stops growing at 1240px. */
+  padding: 38px max(38px, calc((100% - 1240px) / 2)) 26px;
+}
+.app-theme :is(.kb-page-head, .tools-page-head, .phone-page-head, .grp-pane-head, .conv-pane-head) {
+  align-items: center;
+  gap: 18px;
+}
+.app-theme .conv-page-heading { display: block; }
+.app-theme :is(.kb-page-sub, .tools-page-sub, .phone-page-sub, .grp-pane-hint, .conv-page-sub) {
+  margin-top: 8px;
+  color: var(--app-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- Main buttons ---------- */
+.app-theme :is(.kb-page-new, .tools-page-new, .phone-page-new, .orders-export-btn, .orders-empty-link) {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  transition: background .16s;
+}
+.app-theme :is(.kb-page-new, .tools-page-new, .phone-page-new, .orders-empty-link):hover:not(:disabled) {
+  background: var(--app-primary-2);
+  opacity: 1;
+}
+
+/* ---------- Lists: one panel, a line between rows ---------- */
+.app-theme :is(.kb-pane-items, .tools-pane-items, .phone-pane-items, .grp-pane-items, .conv-pane-items):has(> :is(.kb-pane-item, .tools-pane-item, .phone-pane-item, .grp-pane-item, .conv-pane-item)) {
+  flex: 0 1 auto !important;
+  gap: 0;
+  padding: 0 !important;
+  overflow-x: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 24px;
+  background: var(--app-surface);
+}
+.app-theme :is(.kb-pane-item, .tools-pane-item, .phone-pane-item, .grp-pane-item, .conv-pane-item) {
+  gap: 16px;
+  min-height: 80px;
+  padding: 15px 22px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.app-theme :is(.kb-pane-item, .tools-pane-item, .phone-pane-item, .grp-pane-item, .conv-pane-item) + * {
+  border-top: 1px solid var(--app-border);
+}
+.app-theme :is(.kb-pane-item, .tools-pane-item, .phone-pane-item, .grp-pane-item, .conv-pane-item):is(:hover, .is-active):not(:disabled) {
+  background: var(--app-hover);
+}
+.app-theme :is(.kb-pane-item, .tools-pane-item, .phone-pane-item, .grp-pane-item, .conv-pane-item):focus-visible {
+  outline: 3px solid var(--app-primary);
+  outline-offset: -4px;
+  border-radius: 22px;
+}
+.app-theme .conv-pane-item.is-human-needed { background: var(--app-rose-soft); }
+.app-theme .conv-pane-item.is-human-needed:hover { background: var(--app-rose-soft-2); }
+
+.app-theme :is(.kb-cell-icon, .tools-cell-icon, .phone-cell-icon, .grp-cell-icon, .conv-cell-icon) {
+  align-self: center;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--app-brand-soft);
+  color: var(--app-brand);
+}
+.app-theme .conv-cell-icon { background: transparent; }
+.app-theme .conv-pane-avatar { width: 46px; height: 46px; font-size: 15px; font-weight: 600; }
+.app-theme :is(.kb-pane-item-name, .tools-pane-item-name, .phone-pane-item-name, .grp-pane-item-name, .conv-pane-item-name) {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.app-theme :is(.kb-pane-item-sub, .tools-pane-item-sub, .phone-pane-item-sub, .grp-pane-item-sub, .conv-pane-item-sub) {
+  color: var(--app-muted);
+  font-size: 14px;
+}
+.app-theme .kb-col-id { font-size: 13px; }
+.app-theme :is(.kb-row-actions, .tools-row-actions, .phone-row-actions, .grp-row-actions, .conv-row-actions) { gap: 18px; }
+.app-theme :is(.kb-row-chip, .tools-row-chip, .phone-row-chip.phone-status-line, .grp-row-chip, .conv-pane-tag:not(.is-rose)) {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.app-theme .conv-pane-tag { border-radius: 999px; }
+.app-theme :is(.kb-row-manage, .tools-row-manage, .phone-row-manage, .grp-row-manage, .conv-row-manage) {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  color: var(--app-brand);
+  font-size: 14px;
+  font-weight: 600;
+}
+.app-theme :is(.kb-row-manage, .tools-row-manage, .phone-row-manage, .grp-row-manage, .conv-row-manage) svg { transition: transform .16s; }
+.app-theme :is(.kb-pane-item, .tools-pane-item, .phone-pane-item, .grp-pane-item, .conv-pane-item):hover :is(.kb-row-manage, .tools-row-manage, .phone-row-manage, .grp-row-manage, .conv-row-manage) svg { transform: translateX(3px); }
+
+/* ---------- Nothing here yet: a sent message holding the page's icon ---------- */
+.app-theme :is(.kb-table-empty, .tools-list-blank, .phone-list-blank, .grp-empty, .conv-list-blank, .orders-list-empty) {
+  gap: 0;
+  padding: clamp(48px, 8vh, 92px) 24px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--app-panel);
+  color: var(--app-muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.app-theme :is(.kb-table-empty-icon, .tools-list-blank-icon, .phone-list-blank-icon, .grp-empty-icon, .conv-list-blank-icon, .orders-list-empty-icon) {
+  position: relative;
+  width: 76px;
+  height: 64px;
+  margin: 0 0 44px -34px;
+  border: 0;
+  border-radius: 22px 22px 6px 22px;
+  background: var(--app-invert-bg);
+  color: var(--app-invert-text);
+}
+.app-theme :is(.kb-table-empty-icon, .tools-list-blank-icon, .phone-list-blank-icon, .grp-empty-icon, .conv-list-blank-icon, .orders-list-empty-icon) svg { width: 28px; height: 28px; }
+.app-theme :is(.kb-table-empty-icon, .tools-list-blank-icon, .phone-list-blank-icon, .grp-empty-icon, .conv-list-blank-icon, .orders-list-empty-icon)::after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: 52px;
+  width: 58px;
+  height: 40px;
+  border: 4px solid var(--app-panel);
+  border-radius: 18px 18px 18px 6px;
+  background:
+    radial-gradient(circle 3px, var(--app-brand) 96%, transparent) 14px 50% / 8px 8px no-repeat,
+    radial-gradient(circle 3px, var(--app-brand) 96%, transparent) 50% 50% / 8px 8px no-repeat,
+    radial-gradient(circle 3px, var(--app-brand) 96%, transparent) calc(100% - 14px) 50% / 8px 8px no-repeat,
+    var(--app-hover-3);
+}
+.app-theme :is(.kb-table-empty strong, .tools-list-blank strong, .phone-list-blank strong, .grp-empty-title, .conv-list-blank strong, .orders-list-empty-title) {
+  margin: 0 0 8px;
+  color: var(--app-text-strong);
+  font-family: var(--app-heading);
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.app-theme :is(.grp-empty-copy, .orders-list-empty-copy) { max-width: 420px; color: var(--app-muted); font-size: 16px; }
+
+/* ---------- Search, filters and form fields ---------- */
+.app-theme :is(.conv-pane-search, .conv-pane-select, .orders-pane-search, .orders-pane-select, .orders-filters-btn, .grp-search) {
+  height: 44px;
+  border-color: var(--app-border);
+  border-radius: 12px;
+  font-size: 15px;
+}
+.app-theme :is(.conv-pane-search, .orders-pane-search) input { font-size: 15px; }
+.app-theme .conv-pane-refresh { width: 44px; height: 44px; border-color: var(--app-border); border-radius: 12px; }
+.app-theme .conv-pane-search { width: 230px; }
+.app-theme .orders-filters-btn { padding-inline: 16px; font-weight: 600; }
+
+/* ---------- Dialogs and drawers ---------- */
+.app-theme :is(.kb-modal, .tools-modal, .phone-modal-card, .chat-modal-card, .cv-modal, .chat-confirm, .chat-prompt-modal) { border: 0; border-radius: 26px; }
+.app-theme :is(.kb-modal, .tools-modal, .cv-modal, .chat-confirm, .chat-prompt-modal) { padding: 26px; }
+.app-theme :is(.phone-modal-head, .phone-modal-body, .phone-modal-footer, .chat-modal-head, .chat-modal-body, .chat-modal-footer) { padding-inline: 26px; }
+.app-theme :is(.kb-modal-title, .tools-modal-title, .phone-modal-title, .chat-modal-title, .cv-modal-title, .chat-confirm-title, .chat-prompt-modal-title, .kb-add-title, .kb-detail-title, .phone-detail-title, .grp-rt-title, .chat-connect-title) {
+  font-family: var(--app-heading);
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+.app-theme :is(.kb-modal-title, .tools-modal-title, .phone-modal-title, .chat-modal-title, .cv-modal-title, .chat-confirm-title, .chat-prompt-modal-title, .kb-add-title) { font-size: 22px; line-height: 1.25; }
+.app-theme :is(.kb-add-input, .kb-add-btn) { height: 42px; border-radius: 11px; }
+.app-theme .kb-add-btn { padding-inline: 16px; font-weight: 600; }
+.app-theme :is(.kb-detail-title, .phone-detail-title, .grp-rt-title) { font-size: 23px; line-height: 1.2; }
+.app-theme :is(.kb-dark-btn, .tools-dark-btn, .kb-btn, .tools-btn, .grp-btn, .chat-btn, .phone-outline-btn, .orders-outline-btn, .phone-create-btn, .phone-top-btn, .phone-ghost-btn, .phone-danger-btn, .cv-modal-btn) {
+  border-radius: 11px;
+  font-weight: 600;
+}
+.app-theme :is(.kb-dark-btn, .tools-dark-btn, .kb-btn-primary, .tools-btn-primary, .grp-btn-primary, .chat-btn-primary, .phone-create-btn):hover:not(:disabled) {
+  background: var(--app-primary-2);
+  opacity: 1;
+}
+
+/* Small headings inside cards: sentence case, readable size. */
+.app-theme :is(.chat-section-title, .chat-control-label, .grp-label, .tools-row-head) {
+  color: var(--app-text-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 900px) {
+  .app-theme :is(.kb-pane-list, .tools-pane-list, .phone-pane-list, .grp-pane-list, .conv-pane-list) {
+    gap: 18px;
+    padding: 24px 20px 12px;
+  }
+  .app-theme .conv-pane-head { align-items: stretch; }
+  .app-theme :is(.kb-pane-item, .tools-pane-item, .phone-pane-item, .grp-pane-item, .conv-pane-item) { padding: 13px 16px; }
+}
+@media (max-width: 640px) {
+  .app-theme :is(.kb-pane-list, .tools-pane-list, .phone-pane-list, .grp-pane-list, .conv-pane-list) { padding: 20px 14px 10px; }
+  .app-theme :is(.kb-pane-item, .tools-pane-item, .phone-pane-item, .grp-pane-item, .conv-pane-item) { gap: 12px; min-height: 70px; padding: 11px 14px; }
+  .app-theme :is(.kb-cell-icon, .tools-cell-icon, .phone-cell-icon, .grp-cell-icon, .conv-cell-icon, .conv-pane-avatar) { width: 40px; height: 40px; }
+  .app-theme :is(.kb-row-actions, .tools-row-actions, .phone-row-actions, .grp-row-actions, .conv-row-actions) { gap: 8px; }
+  .app-theme :is(.kb-row-chip, .tools-row-chip, .phone-row-chip.phone-status-line, .grp-row-chip, .conv-pane-tag:not(.is-rose)) { height: 27px; padding: 0 10px; font-size: 12.5px; }
+  .app-theme :is(.kb-page-sub, .tools-page-sub, .phone-page-sub, .grp-pane-hint, .conv-page-sub) { margin-top: 5px; font-size: 14px; }
+  .app-theme :is(.kb-page-new, .tools-page-new, .phone-page-new, .orders-export-btn) { height: 42px; padding: 0 14px; }
+  .app-theme :is(.conv-pane-search, .orders-pane-search) input { font-size: 16px; } /* stops iOS zooming on focus */
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-theme :is(.kb-row-manage, .tools-row-manage, .phone-row-manage, .grp-row-manage, .conv-row-manage) svg { transition: none; }
+}
+
+/* ---------- Theme toggle ----------
+   Selected state comes from `[data-theme-choice]` on <html>, which the inline
+   script sets before first paint. Nothing here depends on React state, so the
+   control is already correct in the very first painted frame. */
+.theme-toggle {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.theme-toggle-option {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  color: var(--app-faint);
+  cursor: pointer;
+  display: flex;
+  height: 32px;
+  justify-content: center;
+  /* Without a width each button shrank to its 15px icon, squeezing the
+     three icons together. */
+  min-width: 32px;
+  padding: 0;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.theme-toggle-option:hover {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+
+.theme-toggle-option:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 1px;
+}
+
+:root[data-theme-choice="light"] .theme-toggle-option[data-theme-value="light"],
+:root[data-theme-choice="dark"] .theme-toggle-option[data-theme-value="dark"],
+:root[data-theme-choice="system"] .theme-toggle-option[data-theme-value="system"],
+:root:not([data-theme-choice]) .theme-toggle-option[data-theme-value="light"] {
+  background: var(--app-brand-soft);
+  color: var(--app-brand);
+}
+
+/* Every dashboard drawer (a knowledge base, tool, order, number, group or
+   conversation opened from a list) floats as a rounded panel with a gap at
+   the top, right and bottom, instead of touching the screen edges
+   (user ask 2026-11-29). Page styles set the drawers' size and animation;
+   this only moves them off the edges. */
+.kb-split.has-selection .kb-pane-detail,
+.tools-split.has-selection .tools-pane-detail,
+.phone-split.has-selection .phone-pane-detail,
+.grp-split.has-selection .grp-pane-detail,
+.conv-split.has-selection .conv-pane-detail,
+.cv-drawer {
+  border: 0 !important;
+  border-radius: 26px !important;
+  bottom: 12px !important;
+  height: auto !important;
+  max-height: calc(100dvh - 24px) !important;
+  right: 12px !important;
+  top: 12px !important;
+}
+.conv-split.has-selection .conv-pane-detail,
+.cv-drawer { overflow: hidden !important; }
+@media (max-width: 900px) {
+  .kb-split.has-selection .kb-pane-detail,
+  .tools-split.has-selection .tools-pane-detail,
+  .phone-split.has-selection .phone-pane-detail,
+  .grp-split.has-selection .grp-pane-detail,
+  .conv-split.has-selection .conv-pane-detail,
+  .cv-drawer {
+    border-radius: 20px !important;
+    bottom: 10px !important;
+    max-height: calc(100dvh - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    right: 10px !important;
+    top: 10px !important;
+  }
+}
+
+/* List page headers on phones (Knowledge Base, Tools, Orders, Phone Numbers):
+   the title on the left and the New button on the right, on one line; the
+   button keeps only "New" (user ask 2026-11-29). */
+.head-label-short { display: none; }
+@media (max-width: 640px) {
+  .kb-page-head, .tools-page-head, .phone-page-head { align-items: flex-start !important; flex-wrap: nowrap !important; gap: 12px !important; }
+  .kb-page-heading, .tools-page-heading, .phone-page-heading { flex: 1 1 auto; min-width: 0; }
+  .kb-page-new, .tools-page-new, .phone-page-new, .orders-export-btn { flex: 0 0 auto; }
+  .head-label-full { display: none; }
+  .head-label-short { display: inline; }
+}
+
+/* Phones: every drawer uses the whole screen width (user ask 2026-11-29),
+   keeping the same 10px floating margin all round. */
+@media (max-width: 640px) {
+  .kb-split.has-selection .kb-pane-detail,
+  .tools-split.has-selection .tools-pane-detail,
+  .phone-split.has-selection .phone-pane-detail,
+  .grp-split.has-selection .grp-pane-detail,
+  .conv-split.has-selection .conv-pane-detail,
+  .cv-drawer {
+    left: 10px !important;
+    max-width: none !important;
+    width: auto !important;
+  }
+}

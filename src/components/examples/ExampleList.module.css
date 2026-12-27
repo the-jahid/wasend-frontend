@@ -1,0 +1,87 @@
+.examples { display: flex; flex: none; flex-direction: column; gap: 16px; min-width: 0; }
+
+.note { display: flex; flex: none; align-items: center; gap: 18px; padding: 14px 24px 14px 18px; border-radius: 24px; background: var(--app-panel); }
+.note img { flex: none; width: 76px; height: 76px; }
+.note > div { flex: 1; min-width: 0; }
+.note h2 { color: var(--app-text-strong); font-family: var(--app-heading); font-size: 21px; font-weight: 650; line-height: 1.25; letter-spacing: -.02em; }
+.note p { margin-top: 3px; color: var(--app-muted); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.note a { display: inline-flex; flex: none; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border-radius: 12px; background: var(--app-primary); color: var(--app-on-accent); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.note a:hover { background: var(--app-primary-2); }
+.note a:focus-visible { outline: 3px solid var(--app-primary); outline-offset: 2px; }
+
+/* The dashed edge sets examples apart from the solid edge of real lists. */
+.list { flex: none; overflow: hidden; border: 1.5px dashed var(--app-brand-border); border-radius: 24px; }
+.list li + li { border-top: 1px solid var(--app-border); }
+.row { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 80px; padding: 15px 22px; text-align: left; cursor: pointer; }
+.row:hover { background: var(--app-hover); }
+.row:focus-visible { outline: 3px solid var(--app-primary); outline-offset: -4px; border-radius: 22px; }
+.icon { display: grid; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--app-brand-soft); color: var(--app-brand); }
+.icon[data-person] { background: #5c5c5c; color: #fff; font-weight: 600; }
+.body { display: grid; flex: 1; min-width: 0; }
+.body strong { overflow: hidden; color: var(--app-text); font-size: 16px; font-weight: 600; letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; }
+.body span { overflow: hidden; color: var(--app-muted); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.chip { flex: none; padding: 4px 13px; border-radius: 20px; background: var(--app-brand-soft); color: var(--app-primary-text); font-size: 13px; font-weight: 550; white-space: nowrap; }
+.chip[data-tone="solid"] { background: var(--app-primary); color: var(--app-on-accent); }
+.chip[data-tone="amber"] { background: var(--app-amber-soft); color: var(--app-amber-text); }
+.chip[data-tone="rose"] { background: var(--app-rose-soft); color: var(--app-rose-text); }
+.arrow { flex: none; color: var(--app-brand); transition: transform .16s; }
+.row:hover .arrow { transform: translateX(3px); }
+
+/* The side panel, placed and sized like a real conversation's */
+.drawer {
+  position: fixed;
+  inset: 12px 12px 12px auto;
+  width: min(640px, calc(100vw - 24px));
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 26px;
+  background: var(--app-bg);
+  color: var(--app-text);
+  box-shadow: 0 24px 64px var(--app-shadow-color-strong);
+  animation: slideIn .24s cubic-bezier(.2, .8, .2, 1);
+}
+.drawer::backdrop { background: var(--app-overlay); animation: fadeIn .2s ease; }
+@keyframes slideIn { from { transform: translateX(calc(100% + 24px)); } }
+@keyframes fadeIn { from { opacity: 0; } }
+.panel { display: flex; flex-direction: column; height: 100%; }
+.head { display: flex; flex: none; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--app-border); }
+.head h2 { overflow: hidden; color: var(--app-text-strong); font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; }
+.close { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--app-panel-hover); color: var(--app-text); cursor: pointer; }
+.close:hover { background: var(--app-hover-3); }
+.close:focus-visible { outline: 3px solid var(--app-primary); outline-offset: 2px; }
+.foot { flex: none; padding: 16px 20px; border-top: 1px solid var(--app-border); color: var(--app-muted); font-size: 14.5px; text-align: center; }
+
+.chat { display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 0; padding: 20px; overflow-y: auto; background: var(--app-panel); }
+.chat p { align-self: flex-start; max-width: min(80%, 460px); padding: 10px 16px; border-radius: 20px 20px 20px 5px; background: var(--app-surface); color: var(--app-text); font-size: 15px; line-height: 1.5; }
+.chat p[data-reply] { align-self: flex-end; border-radius: 20px 20px 5px 20px; background: var(--app-primary); color: var(--app-on-accent); }
+.facts { display: grid; flex: 1; align-content: start; gap: 18px; min-height: 0; padding: 24px 26px; overflow-y: auto; font-size: 15.5px; }
+.facts dt { color: var(--app-muted); font-size: 13.5px; }
+.facts dd { color: var(--app-text); }
+
+@media (max-width: 900px) {
+  /* Pages here keep their header still and scroll the list beneath it. */
+  .examples { flex: 1 1 auto; min-height: 120px; overflow-y: auto; }
+}
+@media (max-width: 640px) {
+  .note { flex-wrap: wrap; gap: 12px; padding: 14px 16px 16px 12px; }
+  .note img { width: 58px; height: 58px; }
+  .note h2 { font-size: 19px; }
+  .note p { font-size: 14.5px; }
+  .note a { justify-content: center; width: 100%; }
+  .row { gap: 12px; min-height: 70px; padding: 11px 14px; }
+  .icon { width: 40px; height: 40px; }
+  .chip { padding: 3px 10px; font-size: 12.5px; }
+  .drawer { inset: 10px; width: auto; border-radius: 20px; }
+  .head { gap: 11px; padding: 13px 14px; }
+  .chat { padding: 16px 14px; }
+  .facts { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow { transition: none; }
+  .drawer, .drawer::backdrop { animation: none; }
+}

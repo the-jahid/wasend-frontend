@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108" role="img" aria-labelledby="title">
+  <title id="title">Wasend</title>
+  <defs>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="10" y1="75" x2="98" y2="33">
+      <stop stop-color="#2157f5"/>
+      <stop offset=".47" stop-color="#1064fa"/>
+      <stop offset="1" stop-color="#009edf"/>
+    </linearGradient>
+    <linearGradient id="loop" gradientUnits="userSpaceOnUse" x1="61" y1="58" x2="98" y2="69">
+      <stop stop-color="#102dbc"/>
+      <stop offset=".4" stop-color="#1172ff"/>
+      <stop offset="1" stop-color="#009edf"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#ink)" stroke-width="10.75" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-linecap="butt" stroke="url(#loop)" d="M67 43C65 49 74 52 83 54C107 58 102 76 84 76C73 76 66 71 60.5 63"/>
+    <path d="M8 31L15 67C17.3 79 28 79 31 67L37 43L42 67C44.5 79 55 79 59 67L67 43C71 31 86 27 98 35"/>
+  </g>
+</svg>
