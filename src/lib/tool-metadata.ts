@@ -1,25 +1,6 @@
-import type { Metadata } from "next";
 import { toolPath, toolsHub, type FreeTool } from "./free-tools";
+import { pageMetadata } from "./page-metadata";
 import { site } from "./site";
-
-/** The layout's social tags describe the home page, and pages replace them whole, so every field is here. */
-function pageMetadata({ path, title, description, keywords, image }: {
-  path: string;
-  title: string;
-  description: string;
-  keywords: readonly string[];
-  image: { url: string; alt: string };
-}): Metadata {
-  const images = [{ ...image, width: 1200, height: 630 }];
-  return {
-    title,
-    description,
-    keywords: [...keywords],
-    alternates: { canonical: path },
-    openGraph: { type: "website", url: path, siteName: site.name, title, description, locale: "en_US", images },
-    twitter: { card: "summary_large_image", title, description, images },
-  };
-}
 
 export const toolMetadata = (tool: FreeTool) =>
   pageMetadata({

@@ -61,10 +61,11 @@ export const nav = [
   { href: "/#compare", label: "Compare" },
   { href: "/#faq", label: "FAQ" },
   { href: "/tools", label: "Free tools" },
+  { href: "/blog", label: "Blog" },
 ] as const;
 
-/** The header bar has room for six links. Compare stays in the phone menu and the footer. */
-export const barNav = nav.filter(({ label }) => label !== "Compare");
+/** The header bar has room for six links. The rest stay in the phone menu and the footer. */
+export const barNav = nav.filter(({ label }) => label !== "Compare" && label !== "FAQ");
 
 export const steps = [
   {

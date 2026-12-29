@@ -123,7 +123,8 @@ export default function Home() {
                   Wasend isn’t an official WhatsApp product. WhatsApp says it may ban accounts that{" "}
                   <a href={sources.unofficialApps}>link to unofficial apps</a> or send{" "}
                   <a href={sources.automatedMessaging}>bulk or automated messages</a>. If your business can’t be
-                  without its number, use the official WhatsApp Business API or try Wasend on a second number.
+                  without its number, use the official WhatsApp Business API or try Wasend on a second number.{" "}
+                  <a href="/blog/can-whatsapp-ban-your-number-for-using-a-chatbot">Read our guide to WhatsApp bans</a>.
                 </p>
                 <details>
                   <summary>How to lower the risk</summary>

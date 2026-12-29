@@ -1,0 +1,64 @@
+/* The guides. Most of a post's look comes from ../tools/tools.css, which the layout loads first. */
+
+/* All posts */
+.posts { border-top: 1px solid var(--line); }
+.posts li { border-bottom: 1px solid var(--line); }
+.posts li a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 8px clamp(28px, 5vw, 72px); padding-block: clamp(24px, 2.8vw, 38px); }
+.posts h2 { grid-row: span 2; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.12; }
+.posts a:hover h2 { color: var(--blue); }
+.posts p { font-size: 17px; line-height: 1.55; color: var(--muted); }
+.posts small { grid-column: 2; font-size: 14.5px; color: var(--muted); }
+
+/* A post */
+.post-head h1 { max-width: 16em; }
+.tool-head > .byline { margin: 18px 0 0; font-size: 15.5px; }
+.post-body { margin-top: clamp(28px, 3.4vw, 44px); }
+.post-answer { padding: clamp(22px, 2.8vw, 34px); border-radius: 22px; background: var(--pale); border: 1px solid var(--line); }
+.tool-body article .post-answer h2 { font-size: 21px; }
+.post-answer p { margin-top: 10px; font-size: 18px; line-height: 1.65; text-wrap: pretty; }
+
+.post-toc { margin-top: 32px; }
+.tool-body article .post-toc h2 { font-size: 19px; }
+.post-toc ol { margin-top: 10px; }
+.post-toc a { display: inline-block; padding-block: 5px; }
+
+.tool-body section > h3 + :is(ul, ol) { margin-top: 10px; }
+.tool-body section > :is(ul, ol) + h3 { margin-top: 26px; }
+.tool-body section > ol:not(.tool-steps) { padding-left: 20px; list-style: decimal; line-height: 1.6; color: #33436a; }
+.tool-body section > ol:not(.tool-steps) li + li { margin-top: 8px; }
+.tool-body section > :is(p, ul, ol, .table-scroll) + .post-note { margin-top: 22px; }
+.tool-steps li > div { margin-top: 5px; line-height: 1.65; color: #33436a; }
+.tool-steps li > div p { margin-top: 0; line-height: inherit; }
+.tool-steps li > div > :is(p, ul) + :is(p, ul) { margin-top: 10px; }
+.tool-steps li > div ul { padding-left: 18px; list-style: disc; }
+.tool-body .tool-steps li > div ul li { padding: 0; counter-increment: none; }
+.tool-steps li > div ul li::before, .tool-steps li > div ul li::after { content: none !important; }
+.post-table { min-width: 620px; }
+.post-table td { color: #33436a; }
+.post-note { padding: 18px 22px; border-radius: 16px; background: var(--tint); line-height: 1.65; }
+.post-note p + p { margin-top: 10px; }
+
+/* Text to copy */
+.post-prompt { margin-top: 20px; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--line); border-radius: 20px; background: var(--pale); }
+.post-prompt pre { max-height: 520px; margin-bottom: 14px; overflow-y: auto; font: 14.5px/1.65 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.tool-body article .post-sources h2 { font-size: 22px; }
+.post-sources { font-size: 15.5px; }
+
+.post-side { display: grid; gap: 36px; }
+.post-start { padding: 22px; border-radius: 20px; background: var(--tint); }
+.post-start p { margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: #33436a; }
+.post-start .action { width: 100%; min-height: 50px; margin-top: 16px; padding-inline: 16px; font-size: 16px; }
+.post-start .action svg { color: inherit; }
+.post-side li a { line-height: 1.4; }
+
+@media (max-width: 1000px) {
+  /* The same offer comes again right below. */
+  .post-start { display: none; }
+  .post-side ul { columns: 1; }
+}
+@media (max-width: 860px) {
+  .posts li a { grid-template-columns: minmax(0, 1fr); }
+  .posts h2 { grid-row: auto; }
+  .posts small { grid-column: 1; }
+}

@@ -37,6 +37,10 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## Blog
+
+The guides live in `src/app/(main)/blog`, one folder per post, and `src/lib/blog.ts` lists them for the blog page, sitemap, footer, `llms.txt` and social images. A post's prices and rules come from the pages under its Sources: read those again before changing its `updated` date.
+
 ## Free tools
 
 The public tools live in `src/app/(main)/tools`, and `src/lib/free-tools.ts` lists them for the hub, sitemap, footer, `llms.txt` and social images. They all run in the visitor's browser and use no backend, apart from `/api/geo`, which picks the visitor's country in the phone number boxes.

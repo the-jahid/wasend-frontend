@@ -1,3 +1,4 @@
+import { blogPath, blogPosts } from "@/lib/blog";
 import { freeTools, toolPath } from "@/lib/free-tools";
 import { comparison, faqs, features, included, pricing, site, sources, steps, useCases } from "@/lib/site";
 
@@ -62,6 +63,10 @@ Sources, checked ${sources.checked}:
 
 ${useCases.map((u) => `- **${u.title}:** ${u.text}`).join("\n")}
 
+## Guides
+
+${blogPosts.map((post) => `- [${post.name}](${site.url}${blogPath(post)}): ${post.summary}`).join("\n")}
+
 ## Free WhatsApp tools
 
 Free to use without an account. They run in the visitor’s browser, and what people type is not sent to Wasend.
@@ -81,6 +86,7 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 - [Comparison](${site.url}/#compare)
 - [FAQ](${site.url}/#faq)
 - [Free tools](${site.url}/tools)
+- [Blog](${site.url}/blog)
 - [Create a chatbot](${site.signupUrl.startsWith("http") ? site.signupUrl : site.url + site.signupUrl})
 `;
 

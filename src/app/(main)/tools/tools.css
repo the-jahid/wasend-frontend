@@ -1,7 +1,7 @@
 /* The free tools. Colours, header, buttons and footer are in globals.css. */
 .tools { overflow-x: clip; }
 .tool-main { padding-bottom: clamp(56px, 7vw, 96px); }
-.tool-main a:not(.action, .button, .crumbs a, .hub a, .tool-more a) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.tool-main a:not(.action, .button, .crumbs a, .hub a, .posts a, .tool-more a) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 
 .crumbs { margin-bottom: 22px; font-size: 14.5px; color: var(--muted); }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 8px; }
