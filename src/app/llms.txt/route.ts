@@ -1,6 +1,6 @@
 import { blogPath, blogPosts } from "@/lib/blog";
 import { freeTools, toolPath } from "@/lib/free-tools";
-import { comparison, faqs, features, included, pricing, site, sources, steps, useCases } from "@/lib/site";
+import { comparison, faqs, features, included, namesakes, pricing, site, sources, steps, useCases } from "@/lib/site";
 
 // For assistants and agents that look for this file. Google Search ignores it:
 // developers.google.com/search/docs/fundamentals/ai-optimization-guide
@@ -12,7 +12,10 @@ export function GET() {
 
 ${site.notToBeConfusedWith}
 
+${namesakes.map((other) => `- Not ${other.name} (${other.domain}): ${other.text}.`).join("\n")}
+
 Website: ${site.url}
+About: ${site.url}/about
 Last updated: ${site.lastUpdated}
 
 ## Key facts
@@ -80,6 +83,7 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 ## Links
 
 - [Home](${site.url}/)
+- [What is Wasend?](${site.url}/about)
 - [How it works](${site.url}/#how-it-works)
 - [Features](${site.url}/#features)
 - [Pricing](${site.url}/#pricing)

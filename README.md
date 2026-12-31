@@ -41,6 +41,12 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 The guides live in `src/app/(main)/blog`, one folder per post, and `src/lib/blog.ts` lists them for the blog page, sitemap, footer, `llms.txt` and social images. A post's prices and rules come from the pages under its Sources: read those again before changing its `updated` date.
 
+## About page and AI search
+
+`/about` answers "what is Wasend" and lists the products with similar names, from `namesakes` in `src/lib/site.ts`. Set `aboutUpdated` there after changing the page or reading those products' sites again.
+
+After a deploy, `npm run indexnow` tells Bing which pages changed, and Copilot and DuckDuckGo use Bing's index. Add a date, as in `npm run indexnow -- 2026-12-31`, to send only the pages changed since then. Google doesn't take part: use Request indexing in Search Console.
+
 ## Free tools
 
 The public tools live in `src/app/(main)/tools`, and `src/lib/free-tools.ts` lists them for the hub, sitemap, footer, `llms.txt` and social images. They all run in the visitor's browser and use no backend, apart from `/api/geo`, which picks the visitor's country in the phone number boxes.

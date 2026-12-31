@@ -21,6 +21,8 @@ export const site = {
   notToBeConfusedWith:
     "Wasend answers incoming WhatsApp messages with AI. It is not a bulk message sender or a developer API, and it is not connected to the WaSend app for Shopify, the wasend.dev API or WASender.",
   lastUpdated: "2026-12-27",
+  /** When the text of /about last changed or was checked again, including `namesakes`. */
+  aboutUpdated: "2026-12-31",
   // What people type into Google, from its autocomplete for the US, India, the UK
   // and Nigeria on 27 December 2026. Autocomplete shows wording, not search volume.
   // "Builder" comes up often there and "maker" never does.
@@ -43,6 +45,15 @@ export const site = {
   ],
 } as const;
 
+/** Products people mistake for Wasend, from their own sites. /about and llms.txt list them. */
+export const namesakes = [
+  { name: "WaSend: WhatsApp Marketing", domain: "wasend.io", text: "A Shopify app for cart recovery, order updates and WhatsApp campaigns" },
+  { name: "Wasend API", domain: "wasend.dev", text: "A WhatsApp API for developers, with a site in Portuguese" },
+  { name: "WA Send", domain: "wasend.co", text: "Bulk WhatsApp sender software for Windows" },
+  { name: "WaSend", domain: "wasend.app", text: "A customer messaging platform built on the WhatsApp Business API" },
+  { name: "WasenderApi", domain: "wasenderapi.com", text: "A WhatsApp API for developers" },
+] as const;
+
 /** The official pages behind what this site says about Meta's charges and WhatsApp's rules. */
 export const sources = {
   metaPricing: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
@@ -62,10 +73,11 @@ export const nav = [
   { href: "/#faq", label: "FAQ" },
   { href: "/tools", label: "Free tools" },
   { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
 ] as const;
 
 /** The header bar has room for six links. The rest stay in the phone menu and the footer. */
-export const barNav = nav.filter(({ label }) => label !== "Compare" && label !== "FAQ");
+export const barNav = nav.filter(({ label }) => label !== "Compare" && label !== "FAQ" && label !== "About");
 
 export const steps = [
   {

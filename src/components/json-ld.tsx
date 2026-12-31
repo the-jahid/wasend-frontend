@@ -1,19 +1,23 @@
 import { faqs, features, pricing, site, steps } from "@/lib/site";
 
+const { url } = site;
+
+/** The company, for the home page and /about. Other pages point to it by its @id. */
+export const organization = {
+  "@type": "Organization",
+  "@id": `${url}/#organization`,
+  name: site.name,
+  url,
+  logo: { "@type": "ImageObject", url: `${url}${site.logoPath}` },
+  description: site.summary,
+  disambiguatingDescription: site.notToBeConfusedWith,
+};
+
 export function JsonLd() {
-  const { url } = site;
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${url}/#organization`,
-        name: site.name,
-        url,
-        logo: { "@type": "ImageObject", url: `${url}${site.logoPath}` },
-        description: site.summary,
-        disambiguatingDescription: site.notToBeConfusedWith,
-      },
+      organization,
       {
         "@type": "WebSite",
         "@id": `${url}/#website`,
